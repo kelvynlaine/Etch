@@ -1,0 +1,14 @@
+{
+  "name": "@etch/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "etch": "./dist/etch.js"
+  },
+  "dependencies": {
+    "@etch/core": "*",
+    "@etch/http": "*",
+    "zod": "^4.2.0"
+  }
+}

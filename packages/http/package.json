@@ -1,0 +1,15 @@
+{
+  "name": "@etch/http",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@etch/core": "*",
+    "@hono/node-server": "^1.14.0",
+    "hono": "^4.7.0",
+    "zod": "^4.2.0"
+  }
+}

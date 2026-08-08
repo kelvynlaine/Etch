@@ -1,0 +1,36 @@
+{
+  "name": "etch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Etch — local macOS agent for driving Pages, Numbers and Keynote via Apple Events",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "os": [
+    "darwin"
+  ],
+  "workspaces": [
+    "packages/core",
+    "packages/cli",
+    "packages/mcp",
+    "packages/http"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test --experimental-strip-types \"packages/*/test/**/*.test.ts\"",
+    "doctor": "node packages/cli/dist/etch.js doctor",
+    "gen:docs": "node scripts/gen-skill-docs.mjs",
+    "check:docs": "node scripts/gen-skill-docs.mjs --check",
+    "gen:icon": "node scripts/make-icon.mjs",
+    "pack:mcpb": "node scripts/build.mjs && node scripts/pack-mcpb.mjs"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@types/node": "^24.3.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.2"
+  }
+}

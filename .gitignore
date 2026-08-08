@@ -1,0 +1,13 @@
+node_modules/
+packages/*/dist/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Etch never keeps secrets in the repo — the API key lives in ~/.etch/config.json
+# (mode 0600). These patterns exist so a stray local override cannot be committed.
+.env
+.env.*
+
+# Build artefact — rebuild with `npm run pack:mcpb`, don't commit it.
+*.mcpb

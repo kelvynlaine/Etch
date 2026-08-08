@@ -1,0 +1,180 @@
+# Etch
+
+Agent local qui pilote **Pages, Numbers et Keynote** sur macOS, depuis trois surfaces
+qui partagent la même logique métier :
+
+| Surface | Pour quoi faire | Démarrage |
+|---|---|---|
+| **Claude Desktop** | Parler à tes documents depuis l'app Claude | [docs/claude-desktop.md](docs/claude-desktop.md) |
+| **Claude Code** | `/keynote_mac`, `/pages_mac`, `/numbers_mac` dans le terminal | [docs/claude-code.md](docs/claude-code.md) |
+| **API HTTP locale** | n8n, scripts, autres projets | [docs/api-http.md](docs/api-http.md) |
+
+Aucun service tiers, aucune clé Anthropic : tout tourne en local, via les Apple Events.
+
+**34 opérations** : 7 transverses (documents, export), 9 Keynote, 11 Pages, 7 Numbers.
+Chaque app a son propre skill et sa propre référence — travailler sur Numbers ne charge
+jamais la documentation de Keynote.
+
+## Installation
+
+```bash
+cd /Users/kelvyn/Etch && npm install && npm run build && node packages/cli/dist/etch.js doctor
+```
+
+`doctor` crée `~/.etch/config.json` (mode 0600) avec une clé API générée, et rend l'état
+des trois apps en moins de deux secondes — y compris quand l'une d'elles est gelée
+derrière une boîte de dialogue.
+
+```
+Applications
+  ● Keynote  14.4 153ms · 0 open
+  ● Pages    14.4 176ms · 0 open
+  ● Numbers  1505ms
+      Numbers is running but not answering Apple Events. …
+```
+
+macOS demandera au premier appel l'autorisation de contrôler Keynote, au nom de l'app qui
+lance Etch (Terminal pour le CLI, Claude Desktop pour l'extension — les deux
+autorisations sont distinctes).
+Voir [docs/permissions-macos.md](docs/permissions-macos.md) si ça se passe mal.
+
+Pour Claude Desktop, `npm run pack:mcpb` produit `dist/etch-0.1.0.mcpb` : un double-clic
+suffit, aucun chemin à écrire à la main.
+
+## Le principe : localiser, puis modifier
+
+Etch ne relit jamais et ne réécrit jamais un document entier pour un changement local.
+Chaque édition se fait en deux temps, et les outils sont séparés en conséquence :
+
+```bash
+E="node packages/cli/dist/etch.js"
+
+# 1. LOCALISER — renvoie des références exactes, pas le contenu du deck
+$E run keynote_find_slides --json '{"docRef":"keynote://<id>","query":"marge"}'
+# → { "ref": "keynote://<id>/slide/3?v=28433363", "index": 3, "snippet": "Marge brute" }
+
+# 2. MODIFIER — n'agit que sur cette référence
+$E run keynote_set_slide_text --json '{"slideRef":"keynote://<id>/slide/3?v=28433363","title":"Résultats Q4 2025"}'
+```
+
+Le `?v=` est une empreinte du contenu de la diapo, prise au moment de la localisation.
+Avant d'écrire, Etch la revérifie :
+
+- **inchangée** → il écrit là ;
+- **la diapo a bougé** (quelqu'un en a inséré une au-dessus) → il la retrouve à ±3
+  positions, écrit au bon endroit, et renvoie `refHealed: true` avec le nouvel index ;
+- **disparue, ou plusieurs voisines identiques** → `STALE_REF`, et **rien n'est écrit**.
+
+Sans ce mécanisme, « localiser puis modifier » serait *plus* dangereux qu'une réécriture
+complète : ça écraserait silencieusement le mauvais contenu tout en ayant l'air précis.
+
+## Architecture
+
+```
+packages/core     ← toute la logique : registre d'opérations, runners, refs, verrous
+packages/mcp      ← serveur MCP stdio          (~90 lignes)
+packages/http     ← API HTTP Hono              (~150 lignes)
+packages/cli      ← binaire `etch`             (adaptateur, pas un 4ᵉ produit)
+.claude/skills/   ← skills Claude Code, qui appellent le CLI
+scripts/          ← build, génération des références de skills, packaging .mcpb
+```
+
+Le `.mcpb` est **généré** lui aussi : sa liste d'outils sort du même registre que le
+serveur, donc le manifeste ne peut pas mentir sur ce que l'extension expose.
+
+Une opération = un objet dans le registre (`id`, schémas Zod d'entrée/sortie, famille
+`locate`/`mutate`, effet, script, deadline). Les trois surfaces sont des boucles sur
+`registry.list()`. Ajouter une opération la fait apparaître partout, sans toucher aux
+adaptateurs. Le `reference.md` des skills est **généré** depuis ce même registre, et
+`npm run check:docs` échoue si le fichier committé a divergé.
+
+### Deux runners, et pourquoi
+
+**JXA par défaut** — non pas pour la sécurité en entrée (AppleScript `on run argv` est
+tout aussi sûr) mais pour la **sortie** : `JSON.stringify` élimine une classe entière de
+bugs d'échappement qu'un sérialiseur JSON écrit à la main en AppleScript produirait dès
+qu'un texte contient un guillemet ou un saut de ligne.
+
+**AppleScript** pour l'export, l'insertion positionnelle de diapos, le réordonnancement
+et les graphiques — parce que JXA ne sait pas les faire correctement. Le `move` de JXA
+**détruit une diapo**, et aucune forme positionnelle (`at beginning of slides`…) ne
+fonctionne. C'est mesuré, pas supposé : [docs/applescript-findings.md](docs/applescript-findings.md).
+
+Toutes les données passent en `argv` — jamais interpolées dans le source d'un script.
+
+### Robustesse
+
+- **Deadline par kill de processus**, pas timeout Apple Event. Une boîte de dialogue
+  modale gèle les Apple Events indéfiniment ; seul `SIGTERM`/`SIGKILL` en sort.
+- **Verrou par app**, in-process *et* fichier (`~/.etch/locks/`), parce que les trois
+  surfaces sont trois processus distincts qui peuvent s'entrelacer.
+- **Journal ndjson** dans `~/.etch/logs/`, avec la valeur écrasée à chaque mutation.
+  iWork enregistre en continu : il n'y a pas de dry-run, et ⌘Z dans l'app reste le
+  vrai filet de sécurité.
+- **Classification d'erreur par code `(-NNNN)`** uniquement — les messages Apple Events
+  sont localisés (`Il est impossible d'obtenir l'objet.` sur cette machine).
+
+## Commandes
+
+```bash
+npm run build          # bundles esbuild mono-fichier
+npm run typecheck
+npm test               # tests unitaires (pas d'app requise)
+npm run gen:docs       # régénère les reference.md des skills
+npm run check:docs     # échoue si un reference.md a divergé du registre
+npm run pack:mcpb      # extension Claude Desktop → dist/etch-<version>.mcpb
+npm run gen:icon       # redessine assets/icon.png (4 rectangles, pas un binaire opaque)
+```
+
+```bash
+node packages/cli/dist/etch.js doctor [--json] [--show-key] [--rotate-key] [--unlock]
+node packages/cli/dist/etch.js ops [--json] [--markdown] [--app keynote]
+node packages/cli/dist/etch.js run <operation> --json '<input>'
+node packages/cli/dist/etch.js serve [--port 7777]
+```
+
+### Variables d'environnement
+
+| Variable | Effet |
+|---|---|
+| `ETCH_API_KEY` | Écrase la clé de `~/.etch/config.json` |
+| `ETCH_APPS` | Liste blanche, p. ex. `keynote` — par défaut les trois |
+| `ETCH_DEV=1` | Vérifie les schémas de sortie, recharge les scripts à chaud, active `etch eval` |
+| `ETCH_DEBUG=1` | Diagnostics verbeux sur stderr |
+| `ETCH_NO_LOG=1` | Désactive le journal ndjson |
+
+Aucune clé n'est jamais en dur dans le code. `~/.etch/` est hors du dépôt.
+
+## Ce qu'iWork ne sait pas faire
+
+Utile à savoir avant de promettre quoi que ce soit à un utilisateur — ce sont des limites
+du dictionnaire AppleScript d'Apple, pas d'Etch :
+
+- **Pas de gras, d'italique, d'alignement, de styles ni de listes à puces.** Le texte
+  n'expose que police, corps et couleur.
+- **Les graphiques sont en écriture seule** : impossible de relire ou modifier leurs
+  données. `add chart` (Keynote) est le seul chemin de création dans tout iWork.
+- **Pas de « enregistrer sous ».** Conversion = `etch_export_document` uniquement.
+- **Pas de remplissage ni de contour de forme**, pas d'ordre de plan, pas de groupage.
+- **Les mises en page (masters) sont en lecture seule** — impossible d'en créer.
+- **Les identifiants de document changent à chaque ouverture** : une référence vaut pour
+  la durée de vie du document ouvert, pas au-delà.
+
+Et par app, les limites qui changent ce qu'on peut promettre :
+
+- **Pages ne sait rien créer** — ni zone de texte, ni tableau, ni forme, dans aucun des
+  deux langages. Les outils Pages modifient ce qui existe déjà. Seule exception : on peut
+  ajouter des paragraphes, en exploitant le fait qu'un saut de ligne scinde le paragraphe
+  auquel on l'affecte.
+- **Les tableaux de Pages ne sont pas ceux de Numbers** : `cells['A1']` et l'objet `range`
+  n'y fonctionnent pas. Etch adresse les cellules par index linéaire et vérifie l'adresse
+  obtenue avant d'écrire, plutôt que de faire confiance au calcul.
+- **Numbers ne trie que sur une seule colonne** — le paramètre `by` de la commande `sort`
+  est typé `column`, pas une liste. Et une fusion ne peut pas traverser une bande d'en-tête.
+- **Les formules Numbers s'écrivent en anglais et se relisent traduites** : on envoie
+  `=SUM(...)`, on relit `=SOMME(...)`. La propriété `formula` est en lecture seule ; on
+  écrit la formule comme texte dans `value`.
+
+## Licence
+
+MIT.
