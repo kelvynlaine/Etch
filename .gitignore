@@ -4,6 +4,11 @@ dist/
 *.tsbuildinfo
 .DS_Store
 
+# Miroir des skills créé automatiquement à l'exécution. La source est
+# .claude/skills/ — c'est là qu'écrit `npm run gen:docs`. Committer les deux
+# garantit qu'elles divergent.
+.agents/
+
 # Etch never keeps secrets in the repo — the API key lives in ~/.etch/config.json
 # (mode 0600). These patterns exist so a stray local override cannot be committed.
 .env
