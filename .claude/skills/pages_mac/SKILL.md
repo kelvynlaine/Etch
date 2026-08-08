@@ -62,8 +62,14 @@ what already exists. If a user wants a new table, they add it in Pages; then you
 fill it. Say that plainly rather than working around it.
 
 **Paragraphs are the only thing you can add**, and only by splitting an existing one.
-`pages_insert_paragraphs` does exactly that on a single anchor paragraph. Every
-paragraph ref after the insertion point shifts — re-locate before the next edit.
+`pages_insert_paragraphs` does exactly that on a single anchor paragraph. Two
+consequences, both unavoidable:
+
+- Every paragraph ref after the insertion point shifts — re-locate before the next edit.
+- **The new paragraphs inherit the anchor's style**, because they are literally pieces
+  of it. Inserting body text before a title paragraph produces more title-styled text,
+  not body text. Choose an anchor that already has the style you want, and tell the user
+  that automation cannot restyle it afterwards beyond font name, size and colour.
 
 **A newline in `pages_set_paragraph` is refused.** It would split the paragraph and
 shift every later index. That is what `pages_insert_paragraphs` is for.
