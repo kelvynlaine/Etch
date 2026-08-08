@@ -18,9 +18,9 @@ const CLI = join(root, 'packages/cli/dist/etch.js');
 
 /** One entry per app that currently has a skill directory. */
 const SKILLS = [
-  { app: 'keynote', dir: '.claude/skills/keynote_mac' },
-  { app: 'pages', dir: '.claude/skills/pages_mac' },
-  { app: 'numbers', dir: '.claude/skills/numbers_mac' },
+  { app: 'keynote', dir: '.claude/skills/etch_keynote' },
+  { app: 'pages', dir: '.claude/skills/etch_pages' },
+  { app: 'numbers', dir: '.claude/skills/etch_numbers' },
 ];
 
 const check = process.argv.includes('--check');

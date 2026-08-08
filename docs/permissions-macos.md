@@ -29,6 +29,16 @@ Réponds **OK**. La réponse est mémorisée par couple (programme appelant, app
 la verras donc une fois par app, et de nouveau si tu lances Etch depuis un autre terminal
 ou depuis Claude Desktop.
 
+Pour provoquer les trois dialogues d'un coup plutôt que de les découvrir au fil de l'eau :
+
+```bash
+etch permissions
+```
+
+Il envoie à chaque app l'événement le plus trivial possible (`get version`) — c'est la
+seule façon de faire apparaître le dialogue, il n'existe aucune API pour demander un
+droit TCC. L'app est lancée si elle était fermée : c'est le prix de l'événement.
+
 **La boîte de dialogue ne s'affiche que si une session graphique est ouverte.** Depuis
 `ssh` ou un LaunchDaemon sans interface, l'appel échoue en `-1743` sans rien demander.
 Fais le premier appel devant l'écran.

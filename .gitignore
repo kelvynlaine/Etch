@@ -6,8 +6,14 @@ dist/
 
 # Miroir des skills créé automatiquement à l'exécution. La source est
 # .claude/skills/ — c'est là qu'écrit `npm run gen:docs`. Committer les deux
-# garantit qu'elles divergent.
-.agents/
+# garantit qu'elles divergent. Exception : le manifeste de marketplace, qui est
+# une source et non un miroir.
+.agents/*
+!.agents/plugins/
+
+# Paquet plugin généré par `etch setup --only plugin` à partir de .claude/skills/
+# et du bundle MCP. Artefact de build, au même titre que dist/.
+plugin/
 
 # Etch never keeps secrets in the repo — the API key lives in ~/.etch/config.json
 # (mode 0600). These patterns exist so a stray local override cannot be committed.

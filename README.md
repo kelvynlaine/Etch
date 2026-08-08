@@ -6,7 +6,8 @@ qui partagent la même logique métier :
 | Surface | Pour quoi faire | Démarrage |
 |---|---|---|
 | **Claude Desktop** | Parler à tes documents depuis l'app Claude | [docs/claude-desktop.md](docs/claude-desktop.md) |
-| **Claude Code** | `/keynote_mac`, `/pages_mac`, `/numbers_mac` dans le terminal | [docs/claude-code.md](docs/claude-code.md) |
+| **Claude Code** | `/etch_keynote`, `/etch_pages`, `/etch_numbers` dans le terminal | [docs/claude-code.md](docs/claude-code.md) |
+| **Codex** | Les mêmes skills et le même serveur MCP | [docs/codex.md](docs/codex.md) |
 | **API HTTP locale** | n8n, scripts, autres projets | [docs/api-http.md](docs/api-http.md) |
 
 Aucun service tiers, aucune clé Anthropic : tout tourne en local, via les Apple Events.
@@ -18,28 +19,45 @@ jamais la documentation de Keynote.
 ## Installation
 
 ```bash
-cd /Users/kelvyn/Etch && npm install && npm run build && node packages/cli/dist/etch.js doctor
+./install.sh
 ```
 
-`doctor` crée `~/.etch/config.json` (mode 0600) avec une clé API générée, et rend l'état
-des trois apps en moins de deux secondes — y compris quand l'une d'elles est gelée
-derrière une boîte de dialogue.
+Dépendances, compilation, puis `etch setup`, qui fait tout le reste en une passe :
+clé API locale, dialogues d'autorisation macOS, connexion au compte de l'agent
+(redirection navigateur), plugin Claude Code, extension Claude Desktop, configuration
+Codex, et la commande `etch` dans ton shell.
 
 ```
-Applications
-  ● Keynote  14.4 153ms · 0 open
-  ● Pages    14.4 176ms · 0 open
-  ● Numbers  1505ms
-      Numbers is running but not answering Apple Events. …
+✓ Environnement        macOS, Node et iWork conformes.
+✓ Clé API locale       Clé générée.
+✓ Permissions macOS    Automatisation accordée pour 3 app(s).
+✓ Connexion au compte  Comptes vérifiés.
+✓ Claude Code          Plugin installé au niveau utilisateur.
+✓ Claude Desktop       Installation proposée.
+✓ Commande `etch`      Fonction shell installée.
 ```
 
-macOS demandera au premier appel l'autorisation de contrôler Keynote, au nom de l'app qui
-lance Etch (Terminal pour le CLI, Claude Desktop pour l'extension — les deux
-autorisations sont distinctes).
+`etch setup` est **idempotent** — le relancer répare une installation partielle — et
+**réversible** : chaque fichier qu'il ne possède pas (`~/.zshrc`, `~/.codex/config.toml`)
+reçoit un bloc délimité et une sauvegarde `.bak-etch`, et `etch uninstall` les retire
+sans toucher un octet autour.
+
+| Commande | Effet |
+|---|---|
+| `etch setup` | Installe ou répare tout |
+| `etch setup --only claude-code` | Une seule étape (`--skip` fait l'inverse) |
+| `etch setup --yes --no-login --no-permissions` | Non interactif, pour un script |
+| `etch status` | Ce qui est installé, où, et ce qui manque |
+| `etch login` | Connexion au compte de l'agent |
+| `etch permissions` | Redéclenche les dialogues d'automatisation macOS |
+| `etch uninstall [--purge]` | Retire tout ; `--purge` supprime aussi `~/.etch` |
+
+Détails, cas particuliers et installation manuelle : [docs/installation.md](docs/installation.md).
+
+macOS demande l'autorisation de contrôler chaque app **au nom de l'application appelante** :
+Terminal pour le CLI, Claude Desktop pour l'extension, Claude Code pour les skills. Les
+autorisations sont distinctes et chacune est demandée une fois.
 Voir [docs/permissions-macos.md](docs/permissions-macos.md) si ça se passe mal.
-
-Pour Claude Desktop, `npm run pack:mcpb` produit `dist/etch-0.1.0.mcpb` : un double-clic
-suffit, aucun chemin à écrire à la main.
 
 ## Le principe : localiser, puis modifier
 
@@ -75,7 +93,9 @@ packages/core     ← toute la logique : registre d'opérations, runners, refs, 
 packages/mcp      ← serveur MCP stdio          (~90 lignes)
 packages/http     ← API HTTP Hono              (~150 lignes)
 packages/cli      ← binaire `etch`             (adaptateur, pas un 4ᵉ produit)
+packages/cli/src/install/  ← `etch setup` : détection, blocs délimités, cibles
 .claude/skills/   ← skills Claude Code, qui appellent le CLI
+plugin/           ← paquet Claude Code / Codex, généré depuis .claude/skills
 scripts/          ← build, génération des références de skills, packaging .mcpb
 ```
 
@@ -127,11 +147,17 @@ npm run gen:icon       # redessine assets/icon.png (4 rectangles, pas un binaire
 ```
 
 ```bash
-node packages/cli/dist/etch.js doctor [--json] [--show-key] [--rotate-key] [--unlock]
-node packages/cli/dist/etch.js ops [--json] [--markdown] [--app keynote]
-node packages/cli/dist/etch.js run <operation> --json '<input>'
-node packages/cli/dist/etch.js serve [--port 7777]
+etch setup [--yes] [--mode plugin|manual] [--only <étapes>] [--skip <étapes>]
+etch status [--json]
+etch uninstall [--purge]
+etch doctor [--json] [--show-key] [--rotate-key] [--unlock]
+etch ops [--json] [--markdown] [--app keynote]
+etch run <operation> --json '<input>'
+etch serve [--port 7777]
 ```
+
+`etch` est une fonction shell posée par `etch setup` ; avant ça, remplace-la par
+`node packages/cli/dist/etch.js`.
 
 ### Variables d'environnement
 

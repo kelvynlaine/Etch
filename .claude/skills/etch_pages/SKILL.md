@@ -1,6 +1,6 @@
 ---
-name: pages_mac
-description: Drive Apple Pages on this Mac — edit paragraphs, fill template placeholders, edit text boxes and shapes, read and write table cells, and export to PDF, Word, EPUB or plain text. Use for any request about a .pages file, a Pages document, a letter, report or CV on macOS. Edits are targeted: it locates the exact paragraph or object first and changes only that. Not for Word .docx authoring from scratch, and not for Keynote or Numbers — use keynote_mac or numbers_mac for those.
+name: etch_pages
+description: "Drive Apple Pages on this Mac — edit paragraphs, fill template placeholders, edit text boxes and shapes, read and write table cells, and export to PDF, Word, EPUB or plain text. Use for any request about a .pages file, a Pages document, a letter, report or CV on macOS. Edits are targeted: it locates the exact paragraph or object first and changes only that. Not for Word .docx authoring from scratch, and not for Keynote or Numbers — use etch_keynote or etch_numbers for those."
 argument-hint: "[what to do with the document]"
 allowed-tools: Bash(node ${CLAUDE_PROJECT_DIR}/packages/cli/dist/etch.js:*)
 ---

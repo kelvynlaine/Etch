@@ -1,6 +1,6 @@
 ---
-name: numbers_mac
-description: Drive Apple Numbers on this Mac — read and write cells and formulas, format ranges, add or remove sheets, tables, rows and columns, sort, merge, transpose, and export to PDF, Excel or CSV. Use for any request about a .numbers file, a Numbers spreadsheet, a workbook or a sheet on macOS. Edits are targeted: it locates the exact table and range first and changes only those cells. Not for Excel .xlsx authoring from scratch, and not for Pages or Keynote — use pages_mac or keynote_mac for those.
+name: etch_numbers
+description: "Drive Apple Numbers on this Mac — read and write cells and formulas, format ranges, add or remove sheets, tables, rows and columns, sort, merge, transpose, and export to PDF, Excel or CSV. Use for any request about a .numbers file, a Numbers spreadsheet, a workbook or a sheet on macOS. Edits are targeted: it locates the exact table and range first and changes only those cells. Not for Excel .xlsx authoring from scratch, and not for Pages or Keynote — use etch_pages or etch_keynote for those."
 argument-hint: "[what to do with the spreadsheet]"
 allowed-tools: Bash(node ${CLAUDE_PROJECT_DIR}/packages/cli/dist/etch.js:*)
 ---

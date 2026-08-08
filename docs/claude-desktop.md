@@ -10,6 +10,13 @@ plus pratique quand on développe Etch (elle pointe sur le build en place, donc 
 ## A. L'extension (recommandé)
 
 ```bash
+etch setup --only claude-desktop
+```
+
+L'étape construit `dist/etch-<version>.mcpb` et l'ouvre : Claude Desktop affiche sa
+fenêtre d'installation directement. À la main, c'est la même chose en deux commandes :
+
+```bash
 cd /Users/kelvyn/Etch && npm install && npm run pack:mcpb
 open dist/
 ```

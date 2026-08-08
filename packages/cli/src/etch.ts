@@ -16,6 +16,12 @@ import { fail, note } from './output.ts';
 const USAGE = `etch — drive Pages, Numbers and Keynote from the command line
 
 Usage
+  etch setup [--yes] [--json] [--mode plugin|manual]
+             [--no-login] [--no-permissions] [--only <steps>] [--skip <steps>]
+  etch status [--json]
+  etch login
+  etch permissions
+  etch uninstall [--purge] [--json]
   etch doctor [--json] [--show-key] [--rotate-key] [--unlock]
   etch ops [--json] [--markdown] [--app <keynote|pages|numbers>]
   etch run <operation> --json '<input>'
@@ -26,12 +32,25 @@ Common flags
   --json          Machine-readable output on stdout (the skills rely on this)
   -h, --help      Show this help
 
+Setup steps (for --only / --skip)
+  preflight build key permissions login plugin claude-code claude-desktop
+  codex shell verify
+
 Environment
+  ETCH_ROOT       The Etch checkout, when it cannot be derived from this binary
   ETCH_API_KEY    Overrides the key in ~/.etch/config.json
   ETCH_APPS       Comma-separated allowlist, e.g. "keynote" — defaults to all three
   ETCH_DEV=1      Enables output-schema checks, script hot-reload and \`etch eval\`
   ETCH_DEBUG=1    Verbose diagnostics on stderr
 `;
+
+/** `--only a,b --only c` and `--only a --only b` mean the same thing. */
+function splitList(values: string[]): string[] {
+  return values
+    .flatMap((value) => value.split(','))
+    .map((value) => value.trim())
+    .filter(Boolean);
+}
 
 async function main(argv: string[]): Promise<number> {
   setLogSurface('cli');
@@ -44,6 +63,87 @@ async function main(argv: string[]): Promise<number> {
   }
 
   switch (command) {
+    case 'setup':
+    case 'install': {
+      const { values } = parseArgs({
+        args: rest,
+        options: {
+          json: { type: 'boolean', default: false },
+          yes: { type: 'boolean', default: false },
+          // parseArgs has no --no-x negation, so the opt-outs are their own flags.
+          'no-login': { type: 'boolean', default: false },
+          'no-permissions': { type: 'boolean', default: false },
+          mode: { type: 'string', default: 'plugin' },
+          only: { type: 'string', multiple: true, default: [] },
+          skip: { type: 'string', multiple: true, default: [] },
+        },
+        allowPositionals: false,
+      });
+      if (values.mode !== 'plugin' && values.mode !== 'manual') {
+        throw new EtchError('BAD_ARG', `--mode must be "plugin" or "manual" (got ${values.mode}).`);
+      }
+      const { setup } = await import('./commands/setup.ts');
+      return setup({
+        json: values.json === true,
+        yes: values.yes === true,
+        login: values['no-login'] !== true,
+        permissions: values['no-permissions'] !== true,
+        mode: values.mode,
+        // Accept both `--only a --only b` and `--only a,b`.
+        only: splitList(values.only as string[]),
+        skip: splitList(values.skip as string[]),
+      });
+    }
+
+    case 'status': {
+      const { values } = parseArgs({
+        args: rest,
+        options: { json: { type: 'boolean', default: false } },
+        allowPositionals: false,
+      });
+      const { status } = await import('./commands/status.ts');
+      return status({ json: values.json === true });
+    }
+
+    case 'login': {
+      const { setup } = await import('./commands/setup.ts');
+      return setup({
+        json: false,
+        yes: true,
+        login: true,
+        permissions: false,
+        mode: 'plugin',
+        only: ['login'],
+        skip: [],
+      });
+    }
+
+    case 'permissions': {
+      const { setup } = await import('./commands/setup.ts');
+      return setup({
+        json: false,
+        yes: true,
+        login: false,
+        permissions: true,
+        mode: 'plugin',
+        only: ['permissions'],
+        skip: [],
+      });
+    }
+
+    case 'uninstall': {
+      const { values } = parseArgs({
+        args: rest,
+        options: {
+          json: { type: 'boolean', default: false },
+          purge: { type: 'boolean', default: false },
+        },
+        allowPositionals: false,
+      });
+      const { uninstall } = await import('./commands/uninstall.ts');
+      return uninstall({ json: values.json === true, purge: values.purge === true });
+    }
+
     case 'doctor': {
       const { values } = parseArgs({
         args: rest,

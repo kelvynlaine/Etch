@@ -1,6 +1,6 @@
 ---
-name: keynote_mac
-description: Drive Apple Keynote on this Mac — create presentations, add and reorder slides, set titles, body text and presenter notes, edit text boxes and shapes, set layouts and transitions, add charts, and export to PDF, PowerPoint, movie or images. Use for any request about a .key file, a Keynote deck, a slideshow or a presentation on macOS. Edits are targeted: it locates the exact slide or object first and changes only that. Not for PowerPoint .pptx authoring from scratch, and not for Pages or Numbers — use pages_mac or numbers_mac for those.
+name: etch_keynote
+description: "Drive Apple Keynote on this Mac — create presentations, add and reorder slides, set titles, body text and presenter notes, edit text boxes and shapes, set layouts and transitions, add charts, and export to PDF, PowerPoint, movie or images. Use for any request about a .key file, a Keynote deck, a slideshow or a presentation on macOS. Edits are targeted: it locates the exact slide or object first and changes only that. Not for PowerPoint .pptx authoring from scratch, and not for Pages or Numbers — use etch_pages or etch_numbers for those."
 argument-hint: "[what to do with the presentation]"
 allowed-tools: Bash(node ${CLAUDE_PROJECT_DIR}/packages/cli/dist/etch.js:*)
 ---

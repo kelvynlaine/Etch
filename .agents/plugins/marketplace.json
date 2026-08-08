@@ -1,0 +1,15 @@
+{
+  "name": "etch",
+  "description": "Etch — pilote Pages, Numbers et Keynote en local sur macOS.",
+  "owner": {
+    "name": "Etch"
+  },
+  "plugins": [
+    {
+      "name": "etch",
+      "description": "Drive Apple Pages, Numbers and Keynote on macOS through Apple Events — locate first, then change only what was located.",
+      "category": "productivity",
+      "source": "./plugin"
+    }
+  ]
+}
