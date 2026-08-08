@@ -24,11 +24,26 @@ function main(args) {
   var collection = slide[plural];
   if (!collection) etchFail('BAD_REF', 'Unknown item kind: ' + args.kind);
 
+  // A chart, an image or a movie has no object text, but it does have a
+  // position and a size — and moving one is a perfectly ordinary request. So
+  // the absence of text is only fatal when the caller actually asked to write
+  // text or restyle it; otherwise we carry on with an empty text column.
+  var wantsText = (args.text !== undefined && args.text !== null) || Boolean(args.style);
+
   var texts, positions, widths, heights;
+  var hasText = true;
   try {
     texts = collection.objectText();
   } catch (e) {
-    etchFail('UNSUPPORTED', 'Items of kind "' + args.kind + '" do not carry text.');
+    hasText = false;
+    texts = [];
+    if (wantsText) {
+      etchFail(
+        'UNSUPPORTED',
+        'Items of kind "' + args.kind + '" do not carry text, so it cannot be set or styled. Their position and size can still be changed.',
+        { kind: args.kind },
+      );
+    }
   }
   try {
     positions = collection.position();
@@ -47,8 +62,10 @@ function main(args) {
   }
 
   // Rebuild the item fingerprints exactly as keynote_slide_items produced them.
+  // Drive the loop off the collection, not off `texts`: a textless kind has an
+  // empty text column but still has items to address.
   var fps = [];
-  for (var i = 0; i < texts.length; i++) {
+  for (var i = 0; i < collection.length; i++) {
     var pos = positions[i] || null;
     fps.push(
       etchHash(
@@ -75,7 +92,7 @@ function main(args) {
 
   var item = collection[itemIndex - 1];
   var previousText = texts[itemIndex - 1] === undefined ? null : String(texts[itemIndex - 1]);
-  var previousStyle = etchReadTextStyle(item.objectText);
+  var previousStyle = hasText ? etchReadTextStyle(item.objectText) : {};
 
   var applied = [];
   if (args.text !== undefined && args.text !== null) {
@@ -120,8 +137,8 @@ function main(args) {
     applied: applied,
     previous: { text: previousText, style: previousStyle },
     current: {
-      text: String(item.objectText()),
-      style: etchReadTextStyle(item.objectText),
+      text: hasText ? String(item.objectText()) : '',
+      style: hasText ? etchReadTextStyle(item.objectText) : {},
       position: nowPos ? { x: nowPos.x, y: nowPos.y } : null,
     },
   };

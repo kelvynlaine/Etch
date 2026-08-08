@@ -31,11 +31,25 @@ function main(args) {
   etchGuardUnsaved(doc, args.force);
 
   var item = collection[index - 1];
+
+  // Images and tables have no object text but do have a position and a size,
+  // and moving one is an ordinary request. Only refuse when text is what the
+  // caller actually asked to change.
+  var hasText = true;
   var previousText = null;
   try {
     previousText = String(item.objectText());
-  } catch (e) {}
-  var previousStyle = etchReadTextStyle(item.objectText);
+  } catch (e) {
+    hasText = false;
+  }
+  if (!hasText && ((args.text !== undefined && args.text !== null) || args.style)) {
+    etchFail(
+      'UNSUPPORTED',
+      'Items of kind "' + args.kind + '" do not carry text, so it cannot be set or styled. Their position and size can still be changed.',
+      { kind: args.kind },
+    );
+  }
+  var previousStyle = hasText ? etchReadTextStyle(item.objectText) : {};
 
   var applied = [];
   if (args.text !== undefined && args.text !== null) {
@@ -78,8 +92,8 @@ function main(args) {
     applied: applied,
     previous: { text: previousText, style: previousStyle },
     current: {
-      text: String(item.objectText()),
-      style: etchReadTextStyle(item.objectText),
+      text: hasText ? String(item.objectText()) : '',
+      style: hasText ? etchReadTextStyle(item.objectText) : {},
       position: nowPos ? { x: nowPos.x, y: nowPos.y } : null,
     },
   };
