@@ -1,5 +1,7 @@
 # Codex
 
+Prérequis et installation générale : [installation.md](installation.md).
+
 Etch expose à Codex exactement les mêmes choses qu'à Claude Code : les trois skills et le
 serveur MCP. Ce sont les mêmes fichiers, rendus au même moment, depuis la même source —
 il n'y a pas de « version Codex » de la logique métier.

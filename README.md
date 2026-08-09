@@ -18,9 +18,17 @@ jamais la documentation de Keynote.
 
 ## Installation
 
+Prérequis : **macOS**, **Node 20+**, et au moins une des trois apps iWork. Rien d'autre —
+pas de compte, pas de clé Anthropic, pas de service tiers.
+
 ```bash
-./install.sh
+git clone <url-du-dépôt> ~/Etch
+cd ~/Etch && ./install.sh
 ```
+
+Si le dossier est déjà sur la machine, saute le clone : `./install.sh` détecte qu'il
+tourne dans un clone et travaille sur place. Le dépôt peut vivre où tu veux — tous les
+chemins écrits dans les configurations sont dérivés à l'exécution, jamais devinés.
 
 Dépendances, compilation, puis `etch setup`, qui fait tout le reste en une passe :
 clé API locale, dialogues d'autorisation macOS, connexion au compte de l'agent

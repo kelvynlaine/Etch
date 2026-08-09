@@ -46,7 +46,7 @@ Fais le premier appel devant l'écran.
 ## Diagnostic
 
 ```bash
-node /Users/kelvyn/Etch/packages/cli/dist/etch.js doctor
+node ~/Etch/packages/cli/dist/etch.js doctor
 ```
 
 Rend l'état des trois apps en moins de deux secondes, même si l'une est gelée.

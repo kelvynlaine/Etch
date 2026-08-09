@@ -2,6 +2,8 @@
 
 Objectif : être connecté et avoir une première commande qui marche en 5 minutes.
 
+Prérequis et installation générale : [installation.md](installation.md).
+
 Deux chemins. **L'extension `.mcpb` est le chemin normal** : double-clic, aucun chemin à
 écrire à la main. La configuration manuelle reste documentée plus bas, parce qu'elle est
 plus pratique quand on développe Etch (elle pointe sur le build en place, donc un
@@ -17,7 +19,7 @@ L'étape construit `dist/etch-<version>.mcpb` et l'ouvre : Claude Desktop affich
 fenêtre d'installation directement. À la main, c'est la même chose en deux commandes :
 
 ```bash
-cd /Users/kelvyn/Etch && npm install && npm run pack:mcpb
+cd ~/Etch && npm install && npm run pack:mcpb
 open dist/
 ```
 
@@ -54,14 +56,20 @@ Le fichier est `~/Library/Application Support/Claude/claude_desktop_config.json`
   "mcpServers": {
     "etch": {
       "command": "node",
-      "args": ["/Users/kelvyn/Etch/packages/mcp/dist/server.js"]
+      "args": ["/Users/<toi>/Etch/packages/mcp/dist/server.js"]
     }
   }
 }
 ```
 
-**Les chemins doivent être absolus.** Un chemin relatif est la cause n°1 d'un serveur qui
-ne démarre pas — Claude Desktop ne lance pas le processus depuis ton répertoire de travail.
+**Les chemins doivent être absolus, et `~` ne s'y étend pas.** C'est la cause n°1 d'un
+serveur qui ne démarre pas — Claude Desktop ne lance pas le processus depuis ton
+répertoire de travail, et ne passe pas par un shell. Cette commande imprime la ligne
+exacte pour ta machine :
+
+```bash
+etch status --json | grep '"root"'
+```
 
 Pour restreindre les apps, comme le fait le réglage de l'extension :
 
@@ -70,7 +78,7 @@ Pour restreindre les apps, comme le fait le réglage de l'extension :
   "mcpServers": {
     "etch": {
       "command": "node",
-      "args": ["/Users/kelvyn/Etch/packages/mcp/dist/server.js"],
+      "args": ["/Users/<toi>/Etch/packages/mcp/dist/server.js"],
       "env": { "ETCH_APPS": "keynote" }
     }
   }
@@ -124,7 +132,7 @@ Au démarrage tu dois voir `[etch] registered 34 tools for: keynote, pages, numb
 **Test hors de Claude.** Le serveur se pilote en JSON-RPC sur stdin :
 
 ```bash
-printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"t","version":"0"}}}' | node /Users/kelvyn/Etch/packages/mcp/dist/server.js
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"t","version":"0"}}}' | node ~/Etch/packages/mcp/dist/server.js
 ```
 
 Tu dois recevoir une ligne JSON contenant `"name":"etch"`. Si tu as une erreur Node, le
@@ -146,7 +154,7 @@ tous les Apple Events. Etch le détecte et le dit au lieu d'attendre indéfinime
 Passe à l'app, ferme la boîte, réessaie. Pour confirmer :
 
 ```bash
-node /Users/kelvyn/Etch/packages/cli/dist/etch.js doctor
+node ~/Etch/packages/cli/dist/etch.js doctor
 ```
 
 **Après un `npm run build`,** quitte et relance Claude Desktop : il garde le processus

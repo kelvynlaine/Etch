@@ -10,7 +10,7 @@ Elle est générée à la première exécution de `doctor`, dans `~/.etch/config
 (mode `0600`, hors du dépôt donc non committable) :
 
 ```bash
-cd /Users/kelvyn/Etch && npm run build && node packages/cli/dist/etch.js doctor --show-key
+cd ~/Etch && npm run build && node packages/cli/dist/etch.js doctor --show-key
 ```
 
 C'est **ta** clé, propre à Etch — rien à voir avec une clé Anthropic. Rien n'est envoyé
@@ -35,7 +35,7 @@ permet d'utiliser une clé différente par client sans toucher à la config.
 ## 2. Démarrer le serveur
 
 ```bash
-node /Users/kelvyn/Etch/packages/cli/dist/etch.js serve --port 7777
+node ~/Etch/packages/cli/dist/etch.js serve --port 7777
 ```
 
 Il n'écoute que sur `127.0.0.1`. Se lier à une autre interface est refusé, sauf
@@ -203,21 +203,24 @@ chaque mutation. Les mots de passe et les clés sont expurgés. `ETCH_NO_LOG=1` 
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>com.kelvyn.etch</string>
+  <key>Label</key><string>local.etch.serve</string>
   <key>ProgramArguments</key>
   <array>
     <string>/usr/local/bin/node</string>
-    <string>/Users/kelvyn/Etch/packages/cli/dist/etch.js</string>
+    <string>/Users/&lt;toi&gt;/Etch/packages/cli/dist/etch.js</string>
     <string>serve</string>
   </array>
   <key>RunAtLoad</key><true/>
   <key>KeepAlive</key><true/>
-  <key>StandardErrorPath</key><string>/Users/kelvyn/.etch/logs/serve.log</string>
+  <key>StandardErrorPath</key><string>/Users/&lt;toi&gt;/.etch/logs/serve.log</string>
 </dict>
 </plist>
 ```
 
-À déposer dans `~/Library/LaunchAgents/com.kelvyn.etch.plist`, puis
-`launchctl load ~/Library/LaunchAgents/com.kelvyn.etch.plist`. Adapte le chemin de
-`node` (`which node`). La première requête déclenchera la demande d'autorisation
+À déposer dans `~/Library/LaunchAgents/local.etch.serve.plist`, puis
+`launchctl load ~/Library/LaunchAgents/local.etch.serve.plist`.
+
+**Les trois chemins doivent être absolus** — `launchd` ne passe pas par un shell, donc
+ni `~` ni `$PATH` n'existent. `which node` te donne le premier, `etch status --json |
+grep '"root"'` le deuxième. La première requête déclenchera la demande d'autorisation
 d'automatisation macOS ; accorde-la depuis une session graphique.

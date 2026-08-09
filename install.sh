@@ -23,11 +23,29 @@ step()  { printf '\033[1m› %s\033[0m\n' "$*" >&2; }
 [ "$(uname -s)" = "Darwin" ] || { red "Etch pilote iWork par Apple Events : macOS uniquement."; exit 1; }
 
 command -v node >/dev/null 2>&1 || {
-  red "Node introuvable. Installe Node 20 ou plus récent (https://nodejs.org), puis relance."
+  red "Node introuvable."
+  dim "Installe Node 20 ou plus récent : https://nodejs.org (LTS), ou \`brew install node\`."
   exit 1
 }
 NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
-[ "$NODE_MAJOR" -ge 20 ] || { red "Node $NODE_MAJOR est trop ancien — il faut au moins Node 20."; exit 1; }
+[ "$NODE_MAJOR" -ge 20 ] || {
+  red "Node $NODE_MAJOR est trop ancien — il faut au moins Node 20."
+  dim "https://nodejs.org (LTS), ou \`brew install node\`."
+  exit 1
+}
+
+# Etch pilote très bien une seule app ; c'est l'absence des trois qui est bloquante.
+# Vérifié ici, avant `npm install`, pour ne pas faire télécharger 40 Mo à quelqu'un pour
+# qui rien ne pourra fonctionner. `etch setup` le revérifie de son côté.
+IWORK=0
+for APP in Pages Numbers Keynote; do
+  [ -d "/Applications/$APP.app" ] && IWORK=$((IWORK + 1))
+done
+[ "$IWORK" -gt 0 ] || {
+  red "Ni Pages, ni Numbers, ni Keynote dans /Applications."
+  dim "Elles sont gratuites sur le Mac App Store. Etch fonctionne avec une seule des trois."
+  exit 1
+}
 
 # Exécuté depuis un clone ? Alors on travaille sur place.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -35,8 +53,15 @@ if [ -f "$SCRIPT_DIR/package.json" ] && grep -q '"name": "etch"' "$SCRIPT_DIR/pa
   TARGET="$SCRIPT_DIR"
 elif [ ! -d "$TARGET/.git" ]; then
   [ -n "$REPO_URL" ] || {
-    red "Aucun clone trouvé dans $TARGET et ETCH_REPO_URL n'est pas défini."
-    dim "Clone le dépôt puis relance ./install.sh depuis l'intérieur."
+    red "Aucun clone d'Etch trouvé dans $TARGET."
+    dim ""
+    dim "Deux façons de continuer :"
+    dim "  1. Clone d'abord, puis lance le script de l'intérieur :"
+    dim "       git clone <url-du-dépôt> ~/Etch && cd ~/Etch && ./install.sh"
+    dim "  2. Ou donne l'URL au script :"
+    dim "       ETCH_REPO_URL=<url-du-dépôt> bash install.sh"
+    dim ""
+    dim "ETCH_ROOT change la destination (défaut : ~/Etch)."
     exit 1
   }
   step "Clonage dans $TARGET"

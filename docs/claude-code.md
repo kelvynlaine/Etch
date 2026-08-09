@@ -77,7 +77,7 @@ npm run check:docs   # échoue si le fichier committé a divergé
 Le skill n'est qu'une couche de confort ; le CLI se pilote à la main :
 
 ```bash
-E="node /Users/kelvyn/Etch/packages/cli/dist/etch.js"
+E="node ~/Etch/packages/cli/dist/etch.js"
 
 $E ops --app keynote                                  # les opérations disponibles
 $E run etch_list_documents --json '{"app":"keynote"}'

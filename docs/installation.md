@@ -2,12 +2,40 @@
 
 Objectif : une commande, et les trois surfaces répondent.
 
+## Prérequis
+
+| Il te faut | Vérifier | Sinon |
+|---|---|---|
+| **macOS** | `sw_vers -productVersion` | Etch pilote iWork par Apple Events : macOS uniquement, pas de version Windows ni Linux possible |
+| **Pages, Numbers ou Keynote** | `ls /Applications \| grep -E 'Pages\|Numbers\|Keynote'` | gratuites sur le Mac App Store ; Etch fonctionne avec une seule des trois |
+| **Node 20 ou plus** | `node --version` | [nodejs.org](https://nodejs.org) (LTS), ou `brew install node` |
+| **git** | `git --version` | `xcode-select --install` |
+| **Un agent à brancher** | `claude --version` | `npm install -g @anthropic-ai/claude-code` — voir plus bas pour Claude Desktop et Codex |
+
+Aucune clé Anthropic, aucun compte payant, aucun service tiers : Etch parle à des
+applications locales par Apple Events, rien ne sort de la machine.
+
+## Les deux commandes
+
 ```bash
-./install.sh
+git clone <url-du-dépôt> ~/Etch
+cd ~/Etch && ./install.sh
 ```
 
-Le script fait le strict minimum — `npm install`, `npm run build` — puis passe la main à
-`etch setup`, qui fait le reste. Si tu as déjà compilé, va directement à `etch setup`.
+> **Ce dépôt n'a pas encore de remote public.** Si tu lis ceci sur une machine où le
+> dossier est déjà là (copié, cloné depuis un fork, transféré), saute le `git clone` et
+> lance `./install.sh` depuis l'intérieur. Le script détecte qu'il tourne dans un clone
+> et travaille sur place.
+
+Le dossier peut être n'importe où : `~/Etch`, `~/Code/etch`, un disque externe. Tous les
+chemins écrits dans les configurations sont dérivés à l'exécution du binaire lui-même,
+jamais devinés. `etch status` te rappelle où il est.
+
+`install.sh` fait le strict minimum — `npm install`, `npm run build` — puis passe la main
+à `etch setup`, qui fait le reste. Si tu as déjà compilé, va directement à `etch setup`.
+
+Dans cette documentation, `~/Etch` désigne **ton** clone. Remplace-le si tu l'as mis
+ailleurs.
 
 ---
 
