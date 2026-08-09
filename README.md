@@ -10,6 +10,10 @@ qui partagent la même logique métier :
 | **Codex** | Les mêmes skills et le même serveur MCP | [docs/codex.md](docs/codex.md) |
 | **API HTTP locale** | n8n, scripts, autres projets | [docs/api-http.md](docs/api-http.md) |
 
+Site : **[kelvynlaine.github.io/Etch](https://kelvynlaine.github.io/Etch/)** — également sur
+[Vercel](https://etch-iota.vercel.app). Les deux construisent la page depuis le registre
+d'opérations ; aucun HTML n'est committé.
+
 Aucun service tiers, aucune clé Anthropic : tout tourne en local, via les Apple Events.
 
 **34 opérations** : 7 transverses (documents, export), 9 Keynote, 11 Pages, 7 Numbers.

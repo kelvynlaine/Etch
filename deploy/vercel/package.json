@@ -1,0 +1,8 @@
+{
+  "name": "etch-site",
+  "private": true,
+  "description": "Construit la landing page d'Etch depuis le dépôt public.",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
