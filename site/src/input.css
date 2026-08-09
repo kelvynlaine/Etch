@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+/* The page's own markup is the only content source. */
+@source "./page.html";
+
+/*
+ * Tokens.
+ *
+ * The palette is deliberately near-monochrome: a cool zinc "plate" ground with
+ * blue-black ink. Colour appears in exactly one situation — when an iWork app
+ * is the subject — so hue carries information instead of decorating. Pages is
+ * amber, Numbers green, Keynote blue, matching the apps' own identities.
+ *
+ * Typefaces are Apple's own. Etch is macOS-only, so every reader already has
+ * New York and SF; setting the page in the faces of the applications it drives
+ * is the strongest available choice here, not a fallback. It also means no font
+ * CDN, which a strict CSP would block anyway.
+ */
+@theme {
+  --font-display: ui-serif, "New York", Iowan Old Style, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  --color-plate: #e9ecf1;
+  --color-paper: #fafbfd;
+  --color-ink: #0d1620;
+  --color-muted: #566473;
+  --color-rule: #d1d8e1;
+  --color-raised: #ffffff;
+
+  --color-pages: #b0660d;
+  --color-numbers: #1c7548;
+  --color-keynote: #1c5cbd;
+
+  /* 1.04 rather than a tighter setting: the headline carries an underlined
+     word, and at 0.98 the rule collided with the descenders of the line below
+     as soon as the hero wrapped to three lines on a narrow screen. */
+  --text-hero: clamp(2.6rem, 6.5vw, 5rem);
+  --text-hero--line-height: 1.04;
+  --text-hero--letter-spacing: -0.035em;
+}
+
+/*
+ * Theme switching happens at token level only, never inside components.
+ * Two overrides are required and they must win in both directions: the OS
+ * preference via the media query, and the viewer's explicit toggle via the
+ * data-theme attribute stamped on the root.
+ */
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --shadow-plate: 0 1px 2px rgb(13 22 32 / 0.05), 0 12px 32px -18px rgb(13 22 32 / 0.35);
+    --grid-line: rgb(13 22 32 / 0.045);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-plate: #0a1017;
+      --color-paper: #111a24;
+      --color-ink: #e6edf4;
+      --color-muted: #8d9cad;
+      --color-rule: #21303f;
+      --color-raised: #16212d;
+      /* Lifted, not inverted: the same three identities need to stay legible
+         against a dark ground without turning fluorescent. */
+      --color-pages: #e0a34a;
+      --color-numbers: #4fbe86;
+      --color-keynote: #6ba4f5;
+      --shadow-plate: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -18px rgb(0 0 0 / 0.8);
+      --grid-line: rgb(230 237 244 / 0.05);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --color-plate: #0a1017;
+    --color-paper: #111a24;
+    --color-ink: #e6edf4;
+    --color-muted: #8d9cad;
+    --color-rule: #21303f;
+    --color-raised: #16212d;
+    --color-pages: #e0a34a;
+    --color-numbers: #4fbe86;
+    --color-keynote: #6ba4f5;
+    --shadow-plate: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -18px rgb(0 0 0 / 0.8);
+    --grid-line: rgb(230 237 244 / 0.05);
+  }
+
+  :root[data-theme="light"] {
+    --color-plate: #e9ecf1;
+    --color-paper: #fafbfd;
+    --color-ink: #0d1620;
+    --color-muted: #566473;
+    --color-rule: #d1d8e1;
+    --color-raised: #ffffff;
+    --color-pages: #b0660d;
+    --color-numbers: #1c7548;
+    --color-keynote: #1c5cbd;
+    --shadow-plate: 0 1px 2px rgb(13 22 32 / 0.05), 0 12px 32px -18px rgb(13 22 32 / 0.35);
+    --grid-line: rgb(13 22 32 / 0.045);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background: var(--color-plate);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-plate);
+  }
+}
+
+@layer components {
+  /* The spine: one hairline running the page, with markers hung in its margin. */
+  .spine {
+    position: relative;
+  }
+  .spine::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 1px;
+    background: var(--color-rule);
+  }
+
+  .marker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Engraved plate: a faint ruled grid, like a plate under raking light. */
+  .plate-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .rule-top { border-top: 1px solid var(--color-rule); }
+
+  /* Refs are the page's protagonist; they get their own typographic treatment. */
+  .ref {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+
+  /*
+   * Only a full ref breaks mid-token. Putting `break-all` on `.ref` itself
+   * shatters short inline identifiers — `etch setup` came out as "et / ch
+   * setup" at the end of a line — so the aggressive rule is scoped to the one
+   * place that needs it.
+   */
+  .ref-long { overflow-wrap: anywhere; }
+
+  .tabnum { font-variant-numeric: tabular-nums; }
+
+  .ops-chip {
+    border: 1px solid var(--color-rule);
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+    transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+  }
+  .ops-chip:hover { border-color: var(--color-ink); color: var(--color-ink); }
+  .ops-chip[aria-pressed="true"] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-plate);
+  }
+
+  /*
+   * One card per operation. The left edge carries the app's hue — the only
+   * place colour appears in this design, and here it is doing real work:
+   * scanning down the grid, you read which app owns what without reading names.
+   */
+  .op-card {
+    display: block;
+    border: 1px solid var(--color-rule);
+    border-left: 3px solid var(--op-hue, var(--color-rule));
+    border-radius: 0.75rem;
+    background: var(--color-raised);
+    padding: 0.875rem 1rem;
+  }
+
+  .doc-link {
+    display: block;
+    border: 1px solid var(--color-rule);
+    border-radius: 0.875rem;
+    background: var(--color-raised);
+    padding: 1.25rem;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .doc-link:hover { border-color: var(--color-ink); transform: translateY(-2px); }
+
+  .acc-item { border: 1px solid var(--color-rule); border-radius: 0.875rem; background: var(--color-raised); }
+  .acc-trigger {
+    display: flex;
+    width: 100%;
+    align-items: baseline;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem;
+    text-align: left;
+  }
+  .acc-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.28s ease;
+  }
+  .acc-item[data-open="true"] .acc-panel { grid-template-rows: 1fr; }
+  .acc-panel > div { overflow: hidden; }
+}

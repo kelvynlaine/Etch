@@ -104,6 +104,7 @@ packages/cli      ← binaire `etch`             (adaptateur, pas un 4ᵉ produi
 packages/cli/src/install/  ← `etch setup` : détection, blocs délimités, cibles
 .claude/skills/   ← skills Claude Code, qui appellent le CLI
 plugin/           ← paquet Claude Code / Codex, généré depuis .claude/skills
+site/src/         ← source de la landing page ; site/index.html est généré
 scripts/          ← build, génération des références de skills, packaging .mcpb
 ```
 
@@ -145,6 +146,7 @@ Toutes les données passent en `argv` — jamais interpolées dans le source d'u
 ## Commandes
 
 ```bash
+npm run build:site     # landing page → site/index.html (autonome, sans CDN)
 npm run build          # bundles esbuild mono-fichier
 npm run typecheck
 npm test               # tests unitaires (pas d'app requise)

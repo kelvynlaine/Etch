@@ -1,0 +1,57 @@
+## Publication de la landing page sur GitHub Pages.
+##
+## La page est construite ici plutôt que committée, pour la même raison que les
+## reference.md des skills et le paquet plugin/ : sa liste d'opérations sort du
+## registre, et une copie committée aurait divergé du code en une semaine.
+##
+## À faire une fois, côté dépôt : Settings › Pages › Source → « GitHub Actions ».
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+## Une seule publication à la fois ; on ne coupe pas celle en cours.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      ## build:site lit les opérations via le CLI, donc le bundle doit exister.
+      ## Le build tourne sur Linux alors qu'Etch est macOS-only : c'est sans
+      ## conséquence, `etch ops` n'envoie aucun Apple Event.
+      - run: npm run build
+      - run: npm run build:site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

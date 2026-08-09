@@ -1,0 +1,462 @@
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-plate focus:px-4 focus:py-2 focus:text-sm">Aller au contenu</a>
+
+<!-- ─────────────────────────────────────────────────── nav ── -->
+<nav class="sticky top-0 z-40 border-b border-rule bg-plate/85 backdrop-blur-md">
+  <div class="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3 sm:px-8">
+    <a href="#main" class="flex items-center gap-2.5 shrink-0">
+      <span aria-hidden="true" class="grid size-7 place-items-center rounded-[5px] bg-ink font-display text-[15px] font-semibold leading-none text-plate">E</span>
+      <span class="font-display text-[17px] font-semibold tracking-tight">Etch</span>
+    </a>
+    <div class="ml-auto hidden items-center gap-6 text-[13px] text-muted md:flex">
+      <a href="#principe" class="transition-colors hover:text-ink">Principe</a>
+      <a href="#surfaces" class="transition-colors hover:text-ink">Surfaces</a>
+      <a href="#operations" class="transition-colors hover:text-ink">Opérations</a>
+      <a href="#installation" class="transition-colors hover:text-ink">Installation</a>
+      <a href="#documentation" class="transition-colors hover:text-ink">Doc</a>
+      <a href="#auteur" class="transition-colors hover:text-ink">Auteur</a>
+    </div>
+    <button type="button" data-theme-toggle
+            class="grid size-8 place-items-center rounded-md border border-rule text-muted transition-colors hover:border-ink hover:text-ink"
+            aria-label="Basculer le thème clair / sombre">
+      <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+        <circle cx="8" cy="8" r="3.2"/><path d="M8 1v1.6M8 13.4V15M15 8h-1.6M2.6 8H1M12.9 3.1l-1.1 1.1M4.2 11.8l-1.1 1.1M12.9 12.9l-1.1-1.1M4.2 4.2 3.1 3.1"/>
+      </svg>
+    </button>
+    <a href="https://github.com/kelvynlaine/Etch"
+       class="hidden rounded-md border border-rule px-3 py-1.5 text-[13px] font-medium transition-colors hover:border-ink sm:block">GitHub</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ─────────────────────────────────────────────────── hero ── -->
+<header class="plate-grid relative overflow-hidden border-b border-rule">
+  <div class="mx-auto max-w-6xl px-5 pt-16 pb-14 sm:px-8 sm:pt-24 sm:pb-20">
+    <p class="marker mb-6">Agent local · macOS · Apple Events</p>
+
+    <h1 class="max-w-4xl font-display text-hero font-semibold">
+      Modifier <em class="not-italic underline decoration-rule decoration-2 underline-offset-8">une</em> diapo.
+      Pas le deck.
+    </h1>
+
+    <p class="mt-7 max-w-[62ch] text-lg leading-relaxed text-muted sm:text-xl">
+      Etch pilote <strong class="font-semibold text-ink">Pages, Numbers et Keynote</strong> depuis Claude
+      Code, Claude Desktop, Codex ou une API HTTP locale. Il ne relit jamais un document
+      entier pour changer une ligne : il localise l'élément exact, vérifie qu'il n'a pas
+      bougé, puis n'écrit que là.
+    </p>
+
+    <div class="mt-9 flex flex-wrap items-center gap-3">
+      <a href="#installation"
+         class="rounded-lg bg-ink px-5 py-3 text-sm font-medium text-plate transition-opacity hover:opacity-85">Installer en une commande</a>
+      <a href="#principe"
+         class="rounded-lg border border-rule px-5 py-3 text-sm font-medium transition-colors hover:border-ink">Voir comment ça marche</a>
+    </div>
+
+    <dl class="mt-14 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 border-t border-rule pt-8 sm:grid-cols-4">
+      <div><dt class="marker">Opérations</dt><dd class="tabnum mt-1.5 font-display text-3xl font-semibold">34</dd></div>
+      <div><dt class="marker">Surfaces</dt><dd class="tabnum mt-1.5 font-display text-3xl font-semibold">4</dd></div>
+      <div><dt class="marker">Services tiers</dt><dd class="tabnum mt-1.5 font-display text-3xl font-semibold">0</dd></div>
+      <div><dt class="marker">Coût par session</dt><dd class="tabnum mt-1.5 font-display text-3xl font-semibold">584 <span class="text-base font-normal text-muted">tok</span></dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ────────────────────────────────────────────── principe ── -->
+<section id="principe" class="border-b border-rule bg-paper">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="spine pl-6 sm:pl-10">
+      <p class="marker mb-5">Ref</p>
+      <h2 class="max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+        Une adresse pour chaque élément
+      </h2>
+      <p class="mt-5 max-w-[64ch] text-lg leading-relaxed text-muted">
+        Chaque outil de localisation rend une référence. Le fragment <code class="ref rounded bg-plate px-1.5 py-0.5 text-[0.85em]">?v=</code>
+        est une empreinte du contenu, prise au moment où l'élément a été trouvé. Avant
+        d'écrire, Etch la revérifie — et c'est là que tout se joue.
+      </p>
+    </div>
+
+    <!-- Interactive: the ref-healing simulator. -->
+    <div class="mt-12 overflow-hidden rounded-2xl border border-rule bg-raised shadow-[var(--shadow-plate)]"
+         data-heal-sim>
+      <div class="flex flex-wrap items-center gap-3 border-b border-rule px-5 py-3.5 sm:px-7">
+        <span class="marker">Simulateur</span>
+        <span class="text-[13px] text-muted">Modifie le deck, puis relance la même commande.</span>
+      </div>
+
+      <div class="grid min-w-0 gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
+        <!-- deck -->
+        <div class="min-w-0 border-b border-rule p-5 sm:p-7 lg:border-b-0 lg:border-r">
+          <p class="marker mb-4">Deck ouvert dans Keynote</p>
+          <ol class="flex flex-col gap-2" data-sim-deck role="list"></ol>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            <button type="button" data-sim-action="insert"
+                    class="rounded-lg border border-rule px-3.5 py-2 text-[13px] font-medium transition-colors hover:border-ink">
+              Insérer une diapo au-dessus
+            </button>
+            <button type="button" data-sim-action="edit"
+                    class="rounded-lg border border-rule px-3.5 py-2 text-[13px] font-medium transition-colors hover:border-ink">
+              Réécrire la diapo cible
+            </button>
+            <button type="button" data-sim-action="reset"
+                    class="rounded-lg border border-transparent px-3.5 py-2 text-[13px] font-medium text-muted transition-colors hover:text-ink">
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+
+        <!-- verdict -->
+        <div class="flex min-w-0 flex-col gap-4 bg-plate/45 p-5 sm:p-7">
+          <div>
+            <p class="marker mb-2">La ref que tu détiens</p>
+            <p class="ref ref-long text-[12.5px] leading-relaxed" data-sim-held></p>
+          </div>
+          <div class="rule-top pt-4">
+            <p class="marker mb-2">Au moment d'écrire</p>
+            <p class="flex items-center gap-2 text-sm font-semibold" data-sim-verdict></p>
+            <p class="mt-2 text-[13px] leading-relaxed text-muted" data-sim-explain></p>
+          </div>
+          <div class="rule-top mt-auto pt-4">
+            <p class="marker mb-2">Réponse</p>
+            <pre class="ref overflow-x-auto text-[12px] leading-relaxed" data-sim-json></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-8 max-w-[64ch] text-[15px] leading-relaxed text-muted">
+      Sans la troisième branche, « localiser puis modifier » serait <em>plus</em> dangereux
+      qu'une réécriture complète : ça écraserait silencieusement le mauvais contenu tout en
+      ayant l'air précis. C'est pour ça que le refus est un résultat, pas un bug.
+    </p>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── surfaces ── -->
+<section id="surfaces" class="border-b border-rule">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="spine pl-6 sm:pl-10">
+      <p class="marker mb-5">Surfaces</p>
+      <h2 class="max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+        Quatre entrées, une seule logique
+      </h2>
+      <p class="mt-5 max-w-[64ch] text-lg leading-relaxed text-muted">
+        Les quatre surfaces sont des adaptateurs d'une soixantaine de lignes au-dessus du
+        même registre d'opérations. Ajouter une opération la fait apparaître partout, sans
+        toucher aux adaptateurs.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2">
+      <article class="rounded-2xl border border-rule bg-raised p-6 sm:p-7">
+        <p class="marker">Claude Code</p>
+        <h3 class="mt-2.5 font-display text-2xl font-semibold">Trois commandes slash</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-muted">
+          Installées au niveau utilisateur : disponibles depuis n'importe quel dossier, pas
+          seulement le dépôt Etch.
+        </p>
+        <ul class="mt-5 flex flex-col gap-2 text-sm" role="list">
+          <li class="flex items-baseline gap-2.5"><span class="ref font-medium text-pages">/etch_pages</span><span class="text-muted">documents .pages</span></li>
+          <li class="flex items-baseline gap-2.5"><span class="ref font-medium text-numbers">/etch_numbers</span><span class="text-muted">classeurs .numbers</span></li>
+          <li class="flex items-baseline gap-2.5"><span class="ref font-medium text-keynote">/etch_keynote</span><span class="text-muted">présentations .key</span></li>
+        </ul>
+      </article>
+
+      <article class="rounded-2xl border border-rule bg-raised p-6 sm:p-7">
+        <p class="marker">Claude Desktop</p>
+        <h3 class="mt-2.5 font-display text-2xl font-semibold">Extension .mcpb</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-muted">
+          Un bundle d'un seul fichier, ~276 ko, sans <code class="ref text-[0.9em]">node_modules</code>
+          ni chemin à corriger. La liste des outils du manifeste est générée depuis le même
+          registre que le serveur : elle ne peut pas mentir sur ce qui est exposé.
+        </p>
+        <p class="mt-5 text-[13px] text-muted">Réglable après coup : n'exposer qu'une app réduit la surface d'outils.</p>
+      </article>
+
+      <article class="rounded-2xl border border-rule bg-raised p-6 sm:p-7">
+        <p class="marker">Codex</p>
+        <h3 class="mt-2.5 font-display text-2xl font-semibold">Mêmes skills, même serveur</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-muted">
+          Les skills rendus dans <code class="ref text-[0.9em]">~/.codex/skills</code> et le serveur MCP
+          déclaré dans <code class="ref text-[0.9em]">config.toml</code>, entre marqueurs. Ce sont les mêmes
+          fichiers, rendus au même moment, depuis la même source.
+        </p>
+      </article>
+
+      <article class="rounded-2xl border border-rule bg-raised p-6 sm:p-7">
+        <p class="marker">API HTTP locale</p>
+        <h3 class="mt-2.5 font-display text-2xl font-semibold">n8n, scripts, tout le reste</h3>
+        <p class="mt-3 text-[15px] leading-relaxed text-muted">
+          Sur <code class="ref text-[0.9em]">127.0.0.1</code> uniquement, authentifiée par une clé générée sur ta
+          machine. Aucun en-tête CORS n'est émis et toute requête portant un
+          <code class="ref text-[0.9em]">Origin</code> est rejetée — parce qu'écouter sur localhost ne protège
+          pas d'une page web qui ferait un <code class="ref text-[0.9em]">fetch</code> vers ton port.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────────── opérations ── -->
+<section id="operations" class="border-b border-rule bg-paper">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="spine pl-6 sm:pl-10">
+      <p class="marker mb-5">Opérations</p>
+      <h2 class="max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+        Localiser et modifier sont deux familles séparées
+      </h2>
+      <p class="mt-5 max-w-[64ch] text-lg leading-relaxed text-muted">
+        Le registre est la source unique de vérité : schémas d'entrée et de sortie,
+        échéance, langage de script, effet. Cette liste en sort directement — elle ne peut
+        pas diverger de ce que le code expose réellement.
+      </p>
+      <p class="mt-3 max-w-[64ch] text-[14px] leading-relaxed text-muted">
+        Les intitulés sont en anglais parce qu'ils sortent du registre tels quels, comme
+        les skills : ce sont des textes lus par un modèle, pas par toi.
+      </p>
+    </div>
+
+    <div class="mt-11 flex flex-wrap items-center gap-2" data-ops-filters>
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrer par application">
+        <button type="button" data-ops-app="all"     aria-pressed="true"  class="ops-chip">Toutes</button>
+        <button type="button" data-ops-app="shared"  aria-pressed="false" class="ops-chip">Documents</button>
+        <button type="button" data-ops-app="pages"   aria-pressed="false" class="ops-chip">Pages</button>
+        <button type="button" data-ops-app="numbers" aria-pressed="false" class="ops-chip">Numbers</button>
+        <button type="button" data-ops-app="keynote" aria-pressed="false" class="ops-chip">Keynote</button>
+      </div>
+      <span class="mx-1 hidden h-5 w-px bg-rule sm:block"></span>
+      <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filtrer par famille">
+        <button type="button" data-ops-family="all"    aria-pressed="true"  class="ops-chip">Les deux familles</button>
+        <button type="button" data-ops-family="locate" aria-pressed="false" class="ops-chip">Localiser</button>
+        <button type="button" data-ops-family="mutate" aria-pressed="false" class="ops-chip">Modifier</button>
+      </div>
+      <label class="ml-auto flex items-center gap-2 text-[13px] text-muted">
+        <span class="sr-only">Filtrer par nom</span>
+        <input type="search" data-ops-search placeholder="filtrer…"
+               class="ref w-40 rounded-lg border border-rule bg-raised px-3 py-1.5 text-[13px] text-ink placeholder:text-muted focus:border-ink focus:outline-none">
+      </label>
+    </div>
+
+    <p class="mt-4 marker" data-ops-count></p>
+
+    <div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3" data-ops-grid></div>
+    <p class="mt-6 hidden text-[15px] text-muted" data-ops-empty>Aucune opération ne correspond.</p>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────── installation ── -->
+<section id="installation" class="border-b border-rule">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="spine pl-6 sm:pl-10">
+      <p class="marker mb-5">Installation</p>
+      <h2 class="max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+        Deux commandes, puis <span class="ref text-[0.82em]">etch setup</span>
+      </h2>
+      <p class="mt-5 max-w-[64ch] text-lg leading-relaxed text-muted">
+        Idempotent — le relancer répare une installation partielle — et réversible : chaque
+        fichier qu'Etch ne possède pas reçoit un bloc délimité et une sauvegarde, et
+        <code class="ref text-[0.9em]">etch uninstall</code> les retire sans toucher un octet autour.
+      </p>
+    </div>
+
+    <div class="mt-11 grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <div class="min-w-0">
+        <div class="overflow-hidden rounded-2xl border border-rule bg-raised shadow-[var(--shadow-plate)]">
+          <div class="flex items-center gap-2 border-b border-rule px-4 py-2.5">
+            <span aria-hidden="true" class="size-2.5 rounded-full bg-rule"></span>
+            <span aria-hidden="true" class="size-2.5 rounded-full bg-rule"></span>
+            <span aria-hidden="true" class="size-2.5 rounded-full bg-rule"></span>
+            <span class="marker ml-2">Terminal</span>
+            <button type="button" data-copy="git clone git@github.com:kelvynlaine/Etch.git ~/Etch
+cd ~/Etch && ./install.sh"
+                    class="ml-auto rounded-md border border-rule px-2.5 py-1 text-[12px] text-muted transition-colors hover:border-ink hover:text-ink">Copier</button>
+          </div>
+          <pre class="ref overflow-x-auto px-5 py-4 text-[13px] leading-relaxed"><span class="text-muted select-none">$ </span>git clone git@github.com:kelvynlaine/Etch.git ~/Etch
+<span class="text-muted select-none">$ </span>cd ~/Etch &amp;&amp; ./install.sh</pre>
+          <div class="rule-top px-5 py-4">
+            <pre class="ref overflow-x-auto text-[12.5px] leading-[1.75] text-muted" data-terminal-replay aria-live="polite"></pre>
+          </div>
+        </div>
+
+        <p class="mt-5 text-[15px] leading-relaxed text-muted">
+          Le script fait le strict minimum — dépendances, compilation — puis passe la main à
+          <code class="ref text-[0.9em]">etch setup</code>, qui enchaîne onze étapes. Une étape qui ne
+          s'applique pas à ta machine est <strong class="font-medium text-ink">ignorée</strong>, pas en échec :
+          quelqu'un sans Codex obtient quand même une installation Claude Code complète.
+        </p>
+      </div>
+
+      <aside class="flex min-w-0 flex-col gap-4">
+        <div class="rounded-2xl border border-rule bg-raised p-6">
+          <p class="marker mb-4">Prérequis</p>
+          <ul class="flex flex-col gap-3 text-[14px]" role="list">
+            <li class="flex gap-3"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-ink"></span><span><strong class="font-medium">macOS.</strong> <span class="text-muted">Apple Events n'existent nulle part ailleurs — il ne peut pas y avoir de version Windows.</span></span></li>
+            <li class="flex gap-3"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-ink"></span><span><strong class="font-medium">Une app iWork au moins.</strong> <span class="text-muted">Gratuites sur le Mac App Store.</span></span></li>
+            <li class="flex gap-3"><span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-ink"></span><span><strong class="font-medium">Node 20+.</strong> <span class="text-muted">Rien d'autre à installer.</span></span></li>
+          </ul>
+          <p class="mt-5 rule-top pt-4 text-[13px] leading-relaxed text-muted">
+            Aucun compte, aucune clé Anthropic, aucun service tiers. La seule clé qu'Etch
+            possède est celle de sa propre API HTTP, générée sur ta machine en
+            <code class="ref">0600</code>.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-rule bg-raised p-6">
+          <p class="marker mb-4">Les commandes</p>
+          <dl class="flex flex-col gap-2.5 text-[13.5px]">
+            <div class="flex flex-wrap items-baseline gap-x-3"><dt class="ref font-medium">etch setup</dt><dd class="text-muted">installe ou répare tout</dd></div>
+            <div class="flex flex-wrap items-baseline gap-x-3"><dt class="ref font-medium">etch status</dt><dd class="text-muted">où en est chaque surface</dd></div>
+            <div class="flex flex-wrap items-baseline gap-x-3"><dt class="ref font-medium">etch doctor</dt><dd class="text-muted">les apps répondent-elles</dd></div>
+            <div class="flex flex-wrap items-baseline gap-x-3"><dt class="ref font-medium">etch permissions</dt><dd class="text-muted">déclenche les dialogues macOS</dd></div>
+            <div class="flex flex-wrap items-baseline gap-x-3"><dt class="ref font-medium">etch login</dt><dd class="text-muted">compte de l'agent</dd></div>
+            <div class="flex flex-wrap items-baseline gap-x-3"><dt class="ref font-medium">etch uninstall</dt><dd class="text-muted">retire tout</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── documentation ── -->
+<section id="documentation" class="border-b border-rule bg-paper">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="spine pl-6 sm:pl-10">
+      <p class="marker mb-5">Documentation</p>
+      <h2 class="max-w-2xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+        Tout ce qu'il faut savoir avant de promettre quoi que ce soit
+      </h2>
+      <p class="mt-5 max-w-[64ch] text-lg leading-relaxed text-muted">
+        Chaque limite ci-dessous a été mesurée sur une vraie machine, pas lue dans le
+        dictionnaire AppleScript d'Apple. Le dictionnaire ment.
+      </p>
+    </div>
+
+    <div class="mt-11 flex flex-col gap-2.5" data-accordion></div>
+
+    <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <a class="doc-link" href="https://github.com/kelvynlaine/Etch/blob/main/docs/installation.md">
+        <span class="marker">installation.md</span>
+        <span class="mt-1.5 block font-display text-lg font-semibold">Installation complète</span>
+        <span class="mt-1 block text-[13.5px] leading-relaxed text-muted">Les onze étapes, les prérequis, la réversibilité, le dépannage.</span>
+      </a>
+      <a class="doc-link" href="https://github.com/kelvynlaine/Etch/blob/main/docs/claude-code.md">
+        <span class="marker">claude-code.md</span>
+        <span class="mt-1.5 block font-display text-lg font-semibold">Claude Code</span>
+        <span class="mt-1 block text-[13.5px] leading-relaxed text-muted">Les trois skills, le câblage, et pourquoi le chemin est figé à l'installation.</span>
+      </a>
+      <a class="doc-link" href="https://github.com/kelvynlaine/Etch/blob/main/docs/claude-desktop.md">
+        <span class="marker">claude-desktop.md</span>
+        <span class="mt-1.5 block font-display text-lg font-semibold">Claude Desktop</span>
+        <span class="mt-1 block text-[13.5px] leading-relaxed text-muted">L'extension .mcpb, la configuration manuelle, les logs.</span>
+      </a>
+      <a class="doc-link" href="https://github.com/kelvynlaine/Etch/blob/main/docs/codex.md">
+        <span class="marker">codex.md</span>
+        <span class="mt-1.5 block font-display text-lg font-semibold">Codex</span>
+        <span class="mt-1 block text-[13.5px] leading-relaxed text-muted">Skills et serveur MCP, et ce qui se passe si le binaire est absent.</span>
+      </a>
+      <a class="doc-link" href="https://github.com/kelvynlaine/Etch/blob/main/docs/api-http.md">
+        <span class="marker">api-http.md</span>
+        <span class="mt-1.5 block font-display text-lg font-semibold">API HTTP</span>
+        <span class="mt-1 block text-[13.5px] leading-relaxed text-muted">Génération et rotation de la clé, OpenAPI, lancement au démarrage.</span>
+      </a>
+      <a class="doc-link" href="https://github.com/kelvynlaine/Etch/blob/main/docs/permissions-macos.md">
+        <span class="marker">permissions-macos.md</span>
+        <span class="mt-1.5 block font-display text-lg font-semibold">Permissions macOS</span>
+        <span class="mt-1 block text-[13.5px] leading-relaxed text-muted">Chaque code d'erreur TCC, sa cause réelle et son remède.</span>
+      </a>
+      <a class="doc-link sm:col-span-2 lg:col-span-3" href="https://github.com/kelvynlaine/Etch/blob/main/docs/applescript-findings.md">
+        <span class="marker">applescript-findings.md</span>
+        <span class="mt-1.5 block font-display text-lg font-semibold">Ce que la sonde a révélé</span>
+        <span class="mt-1 block max-w-[70ch] text-[13.5px] leading-relaxed text-muted">
+          Le journal des mesures : ce qui marche en JXA, ce qui n'y marche pas, ce qui
+          détruit une diapo, ce qui renvoie une erreur localisée trompeuse. C'est le
+          document qui explique la forme du reste du code.
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ────────────────────────────────────────────── auteur ── -->
+<section id="auteur" class="border-b border-rule">
+  <div class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="grid min-w-0 gap-10 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+      <div class="spine pl-6 sm:pl-10">
+        <p class="marker mb-5">Auteur</p>
+        <h2 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Kelvyn</h2>
+        <p class="mt-4 text-[15px] leading-relaxed text-muted">
+          Conception et développement d'Etch.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <a href="https://github.com/kelvynlaine" class="rounded-lg border border-rule px-3.5 py-2 text-[13px] font-medium transition-colors hover:border-ink">GitHub</a>
+          <a href="mailto:yao.mingkelv@gmail.com" class="rounded-lg border border-rule px-3.5 py-2 text-[13px] font-medium transition-colors hover:border-ink">Écrire</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <p class="max-w-[68ch] text-lg leading-relaxed">
+          Etch est né d'une contrainte simple : les applications iWork n'ont pas d'API. Le
+          seul point d'entrée fiable est l'automatisation par Apple Events, une technologie
+          qu'Apple documente mal et dont le dictionnaire décrit des capacités qui n'existent
+          pas.
+        </p>
+        <p class="max-w-[68ch] text-[15px] leading-relaxed text-muted">
+          La réponse a été de ne rien croire sur parole. Chaque capacité listée dans cette
+          page a été sondée sur une machine réelle avant d'être exposée comme opération, et
+          chaque limite a été écrite dans la documentation plutôt que contournée en silence.
+          C'est ce qui explique les décisions les moins évidentes du projet : deux runners
+          au lieu d'un, des échéances appliquées par mise à mort de processus plutôt que par
+          timeout, une classification d'erreur par code numérique parce que les messages
+          Apple Events sont traduits, et un refus explicite quand une référence est devenue
+          ambiguë — plutôt qu'une écriture qui aurait l'air de marcher.
+        </p>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <div class="rounded-xl border border-rule bg-raised p-5">
+            <p class="marker">Principe</p>
+            <p class="mt-2 text-[14px] leading-relaxed">Mesurer, jamais supposer. Le dictionnaire AppleScript n'est pas une source.</p>
+          </div>
+          <div class="rounded-xl border border-rule bg-raised p-5">
+            <p class="marker">Principe</p>
+            <p class="mt-2 text-[14px] leading-relaxed">Une limite documentée vaut mieux qu'un contournement silencieux.</p>
+          </div>
+          <div class="rounded-xl border border-rule bg-raised p-5">
+            <p class="marker">Principe</p>
+            <p class="mt-2 text-[14px] leading-relaxed">Refuser est un résultat. Écrire au mauvais endroit n'en est pas un.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────────── cta ── -->
+<section class="plate-grid border-b border-rule">
+  <div class="mx-auto max-w-6xl px-5 py-20 text-center sm:px-8 sm:py-28">
+    <h2 class="mx-auto max-w-3xl font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+      Tes documents restent sur ta machine
+    </h2>
+    <p class="mx-auto mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
+      Etch parle à des applications locales par Apple Events. Rien ne part sur un serveur,
+      rien n'est copié ailleurs, et chaque modification garde en journal la valeur qu'elle
+      a écrasée.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="https://github.com/kelvynlaine/Etch" class="rounded-lg bg-ink px-5 py-3 text-sm font-medium text-plate transition-opacity hover:opacity-85">Voir le dépôt</a>
+      <a href="#installation" class="rounded-lg border border-rule px-5 py-3 text-sm font-medium transition-colors hover:border-ink">Installer</a>
+    </div>
+  </div>
+</section>
+
+<footer class="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-muted">
+    <span class="font-display text-[15px] font-semibold text-ink">Etch</span>
+    <span>MIT</span>
+    <span>macOS uniquement</span>
+    <a href="https://github.com/kelvynlaine/Etch" class="transition-colors hover:text-ink">github.com/kelvynlaine/Etch</a>
+    <span class="ml-auto">© Kelvyn</span>
+  </div>
+</footer>
+
+</main>

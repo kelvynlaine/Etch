@@ -25,12 +25,15 @@
     "gen:docs": "node scripts/gen-skill-docs.mjs",
     "check:docs": "node scripts/gen-skill-docs.mjs --check",
     "gen:icon": "node scripts/make-icon.mjs",
-    "pack:mcpb": "node scripts/build.mjs && node scripts/pack-mcpb.mjs"
+    "pack:mcpb": "node scripts/build.mjs && node scripts/pack-mcpb.mjs",
+    "build:site": "node scripts/build-site.mjs"
   },
   "devDependencies": {
     "@anthropic-ai/mcpb": "^2.1.2",
+    "@tailwindcss/cli": "^4.3.3",
     "@types/node": "^24.3.0",
     "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
     "typescript": "^5.9.2"
   }
 }

@@ -15,6 +15,13 @@ dist/
 # et du bundle MCP. Artefact de build, au même titre que dist/.
 plugin/
 
+# Landing page générée par `npm run build:site`. La source est site/src/ ; la
+# liste des opérations sort du registre au moment du build, donc une copie
+# committée aurait divergé du code. GitHub Pages la reconstruit à chaque push.
+site/index.html
+site/artifact.html
+site/.nojekyll
+
 # Etch never keeps secrets in the repo — the API key lives in ~/.etch/config.json
 # (mode 0600). These patterns exist so a stray local override cannot be committed.
 .env
