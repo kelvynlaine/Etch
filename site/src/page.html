@@ -387,7 +387,7 @@ cd ~/Etch && ./install.sh"
         <p class="marker mb-5">Auteur</p>
         <h2 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Kelvyn</h2>
         <p class="mt-4 text-[15px] leading-relaxed text-muted">
-          Conception et développement d'Etch.
+          Vibecodeur indépendant. Conception et développement d’Etch.
         </p>
         <div class="mt-6 flex flex-wrap gap-2">
           <a href="https://github.com/kelvynlaine" class="rounded-lg border border-rule px-3.5 py-2 text-[13px] font-medium transition-colors hover:border-ink">GitHub</a>
@@ -395,35 +395,53 @@ cd ~/Etch && ./install.sh"
         </div>
       </div>
 
-      <div class="flex flex-col gap-6">
+      <div class="flex min-w-0 flex-col gap-6">
         <p class="max-w-[68ch] text-lg leading-relaxed">
-          Etch est né d'une contrainte simple : les applications iWork n'ont pas d'API. Le
-          seul point d'entrée fiable est l'automatisation par Apple Events, une technologie
-          qu'Apple documente mal et dont le dictionnaire décrit des capacités qui n'existent
-          pas.
+          Je construis en dialoguant avec des agents. Pas de commande, pas d’équipe, pas de
+          feuille de route à six mois : une idée, un terminal, et un aller-retour serré
+          jusqu’à ce que la chose existe et marche pour de vrai.
         </p>
+
         <p class="max-w-[68ch] text-[15px] leading-relaxed text-muted">
-          La réponse a été de ne rien croire sur parole. Chaque capacité listée dans cette
-          page a été sondée sur une machine réelle avant d'être exposée comme opération, et
-          chaque limite a été écrite dans la documentation plutôt que contournée en silence.
-          C'est ce qui explique les décisions les moins évidentes du projet : deux runners
-          au lieu d'un, des échéances appliquées par mise à mort de processus plutôt que par
-          timeout, une classification d'erreur par code numérique parce que les messages
-          Apple Events sont traduits, et un refus explicite quand une référence est devenue
-          ambiguë — plutôt qu'une écriture qui aurait l'air de marcher.
+          On caricature souvent cette façon de travailler en « ça sort vite, personne ne
+          regarde ». Etch est exactement l’inverse, et c’est délibéré. Aller vite avec un
+          agent ne dispense pas de vérifier — ça rend la vérification <em>plus</em>
+          nécessaire, parce qu’un modèle écrira sans broncher du code fondé sur une
+          documentation qui ment. Le dictionnaire AppleScript d’Apple ment. Il décrit des
+          capacités qui n’existent pas, en renvoyant des erreurs traduites dans ta langue.
         </p>
+
+        <p class="max-w-[68ch] text-[15px] leading-relaxed text-muted">
+          Alors chaque capacité listée sur cette page a été sondée sur une machine réelle
+          avant d’être exposée, et chaque limite trouvée a été écrite dans la documentation
+          plutôt que contournée en silence. C’est ce qui explique les décisions les moins
+          évidentes du projet : deux runners au lieu d’un, des échéances appliquées par mise
+          à mort de processus plutôt que par timeout, une classification d’erreur par code
+          numérique, et un refus explicite quand une référence est devenue ambiguë — plutôt
+          qu’une écriture qui aurait l’air de marcher.
+        </p>
+
+        <p class="max-w-[68ch] text-[15px] leading-relaxed text-muted">
+          Etch est né d’un agacement ordinaire : mes documents vivent dans Pages, Numbers et
+          Keynote, et aucune de ces applications n’a d’API. Le seul point d’entrée est
+          l’automatisation par Apple Events — une technologie qu’Apple documente mal et que
+          presque personne n’a envie de creuser. Ce qui en est sorti : 34 opérations, quatre surfaces,
+          et un principe unique : ne jamais réécrire un document pour changer
+          une ligne.
+        </p>
+
         <div class="grid gap-3 sm:grid-cols-3">
           <div class="rounded-xl border border-rule bg-raised p-5">
             <p class="marker">Principe</p>
-            <p class="mt-2 text-[14px] leading-relaxed">Mesurer, jamais supposer. Le dictionnaire AppleScript n'est pas une source.</p>
+            <p class="mt-2 text-[14px] leading-relaxed">Mesurer, jamais supposer. Le dictionnaire AppleScript n’est pas une source.</p>
           </div>
           <div class="rounded-xl border border-rule bg-raised p-5">
             <p class="marker">Principe</p>
-            <p class="mt-2 text-[14px] leading-relaxed">Une limite documentée vaut mieux qu'un contournement silencieux.</p>
+            <p class="mt-2 text-[14px] leading-relaxed">Une limite documentée vaut mieux qu’un contournement silencieux.</p>
           </div>
           <div class="rounded-xl border border-rule bg-raised p-5">
             <p class="marker">Principe</p>
-            <p class="mt-2 text-[14px] leading-relaxed">Refuser est un résultat. Écrire au mauvais endroit n'en est pas un.</p>
+            <p class="mt-2 text-[14px] leading-relaxed">Refuser est un résultat. Écrire au mauvais endroit n’en est pas un.</p>
           </div>
         </div>
       </div>
