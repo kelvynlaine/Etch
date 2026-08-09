@@ -25,7 +25,13 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    ## macOS et pas ubuntu : le package.json déclare `"os": ["darwin"]`, et npm
+    ## fait respecter ce champ — `npm ci` sur Linux échoue en EBADPLATFORM.
+    ## `npm ci --force` passerait outre, mais ce champ existe précisément pour
+    ## empêcher d'installer Etch là où il ne peut pas tourner : le contourner en
+    ## CI reviendrait à démentir la contrainte qu'on publie. Le dépôt est public,
+    ## donc le runner macOS ne coûte rien.
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -37,8 +43,8 @@ jobs:
       - run: npm ci
 
       ## build:site lit les opérations via le CLI, donc le bundle doit exister.
-      ## Le build tourne sur Linux alors qu'Etch est macOS-only : c'est sans
-      ## conséquence, `etch ops` n'envoie aucun Apple Event.
+      ## `etch ops` n'envoie aucun Apple Event : aucune app iWork n'est requise
+      ## sur le runner, et aucune permission TCC non plus.
       - run: npm run build
       - run: npm run build:site
 
